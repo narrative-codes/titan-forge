@@ -1,0 +1,30 @@
+.tf-about {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 6vw, 4rem);
+}
+
+.tf-about__intro {
+  max-width: 720px;
+}
+
+.tf-about__title {
+  font-size: clamp(2.6rem, 6vw, 4.5rem);
+  margin: 1rem 0 1.5rem;
+}
+
+.tf-about__text {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(1rem, 1.6vw, 1.3rem);
+  line-height: 1.75;
+  color: var(--color-stone-dim);
+  max-width: 640px;
+  border-left: 2px solid var(--color-navy);
+  padding-left: 1.5rem;
+}
+
+.tf-about__grid {
+  width: 100%;
+}

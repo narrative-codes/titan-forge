@@ -1,0 +1,136 @@
+.tf-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.5rem clamp(1.25rem, 6vw, 5rem);
+  background: transparent;
+  transition: background 0.35s ease, padding 0.35s ease, border-color 0.35s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.tf-nav--scrolled {
+  background: rgba(10, 10, 10, 0.82);
+  backdrop-filter: blur(14px);
+  padding: 1rem clamp(1.25rem, 6vw, 5rem);
+  border-bottom: 1px solid rgba(168, 164, 146, 0.12);
+}
+
+.tf-nav__logo {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  color: var(--color-stone);
+}
+
+.tf-nav__logo span {
+  color: var(--color-navy);
+  filter: drop-shadow(0 0 6px rgba(19, 52, 88, 0.8));
+}
+
+.tf-nav__links {
+  display: flex;
+  gap: 2.25rem;
+}
+
+.tf-nav__links a {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-stone-dim);
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.25s ease;
+}
+
+.tf-nav__links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-stone);
+  transition: width 0.25s ease;
+}
+
+.tf-nav__links a:hover {
+  color: var(--color-stone);
+}
+
+.tf-nav__links a:hover::after {
+  width: 100%;
+}
+
+.tf-nav__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 600;
+}
+
+.tf-nav__burger span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-stone);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.tf-nav__burger.is-open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.tf-nav__burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+.tf-nav__burger.is-open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.tf-nav__mobile {
+  display: none;
+}
+
+@media (max-width: 860px) {
+  .tf-nav__links {
+    display: none;
+  }
+  .tf-nav__burger {
+    display: flex;
+  }
+  .tf-nav__mobile {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    background: rgba(8, 8, 9, 0.98);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.4s ease, opacity 0.4s ease;
+  }
+  .tf-nav__mobile.is-open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .tf-nav__mobile a {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--color-stone);
+  }
+}

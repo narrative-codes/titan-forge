@@ -1,0 +1,85 @@
+.tf-footer {
+  background: #050506;
+  border-top: 1px solid rgba(168, 164, 146, 0.14);
+  padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 6vw, 5rem) 1.5rem;
+}
+
+.tf-footer__top {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(168, 164, 146, 0.12);
+}
+
+.tf-footer__logo {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: var(--color-stone);
+}
+
+.tf-footer__logo span {
+  color: var(--color-navy);
+}
+
+.tf-footer__brand p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--color-stone-dim);
+  margin-top: 0.85rem;
+  max-width: 260px;
+  line-height: 1.6;
+}
+
+.tf-footer__col h3 {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-stone);
+  margin: 0 0 0.9rem;
+}
+
+.tf-footer__col p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.9rem;
+  color: var(--color-stone-dim);
+  line-height: 1.7;
+  margin: 0 0 0.3rem;
+}
+
+.tf-footer__col a {
+  transition: color 0.25s ease;
+}
+
+.tf-footer__col a:hover {
+  color: var(--color-stone);
+}
+
+.tf-footer__bottom {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--color-stone-faint);
+  text-align: center;
+}
+
+@media (max-width: 860px) {
+  .tf-footer__top {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .tf-footer__top {
+    grid-template-columns: 1fr;
+  }
+}
